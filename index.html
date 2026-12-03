@@ -1,0 +1,1139 @@
+<!doctype html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generador cabeza plush</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --md-primary: #00ee50;
+      --md-secondary: #00ee00;
+      --md-background: #fafafa;
+      --md-surface: #ffffff;
+      --md-on-primary: #ffffff;
+      --md-on-surface: rgba(0, 0, 0, .87);
+      --md-on-surface-medium: rgba(0, 0, 0, .60);
+      --md-on-surface-disabled: rgba(0, 0, 0, .38);
+      --md-divider: rgba(0, 0, 0, .12);
+      --md-elevation-1: 0 2px 1px -1px rgba(0, 0, 0, .2), 0 1px 1px 0 rgba(0, 0, 0, .14), 0 1px 3px 0 rgba(0, 0, 0, .12);
+      --md-elevation-2: 0 3px 1px -2px rgba(0, 0, 0, .2), 0 2px 2px 0 rgba(0, 0, 0, .14), 0 1px 5px 0 rgba(0, 0, 0, .12);
+      --md-elevation-4: 0 2px 4px -1px rgba(0, 0, 0, .2), 0 4px 5px 0 rgba(0, 0, 0, .14), 0 1px 10px 0 rgba(0, 0, 0, .12);
+      --md-elevation-8: 0 5px 5px -3px rgba(0, 0, 0, .2), 0 8px 10px 1px rgba(0, 0, 0, .14), 0 3px 14px 2px rgba(0, 0, 0, .12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: .03125em;
+      color: var(--md-on-surface);
+      background: var(--md-background);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .headline6 {
+      font-size: 20px;
+      line-height: 32px;
+      font-weight: 500;
+      letter-spacing: .0125em;
+      margin: 0;
+    }
+
+    .subtitle2 {
+      font-size: 14px;
+      line-height: 22px;
+      font-weight: 500;
+      letter-spacing: .0071428571em;
+      margin: 0;
+    }
+
+    .body2 {
+      font-size: 14px;
+      line-height: 20px;
+      margin: 0;
+      letter-spacing: .0178571429em;
+    }
+
+    .caption {
+      font-size: 12px;
+      line-height: 20px;
+      letter-spacing: .0333333333em;
+    }
+
+    .secondary {
+      color: var(--md-on-surface-medium);
+    }
+
+    .top-app-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      box-shadow: var(--md-elevation-4);
+    }
+
+    .top-app-bar h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 500;
+      letter-spacing: .0125em;
+    }
+
+    main {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 88px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--md-surface);
+      border-radius: 4px;
+      box-shadow: var(--md-elevation-1);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 16px 16px 8px;
+    }
+
+    .card-body {
+      padding: 8px 16px 16px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border-top: 1px solid var(--md-divider);
+    }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 64px;
+      height: 36px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 4px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: .0892857143em;
+      text-transform: uppercase;
+      color: var(--md-primary);
+      background: transparent;
+      cursor: pointer;
+      user-select: none;
+      outline: none;
+      transition: box-shadow .28s cubic-bezier(.4, 0, .2, 1), background-color .15s linear;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      margin-left: -4px;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: currentColor;
+      opacity: 0;
+      transition: opacity .15s linear;
+      pointer-events: none;
+    }
+
+    .btn:hover::before {
+      opacity: .04;
+    }
+
+    .btn:focus-visible::before,
+    .btn:focus-within::before,
+    .btn:active::before {
+      opacity: .12;
+    }
+
+    .btn-outlined {
+      padding: 0 15px;
+      border: 1px solid var(--md-divider);
+    }
+
+    .btn-contained {
+      color: var(--md-on-primary);
+      background: var(--md-primary);
+      box-shadow: var(--md-elevation-2);
+    }
+
+    .btn-contained:hover {
+      box-shadow: var(--md-elevation-4);
+    }
+
+    .btn-contained:active {
+      box-shadow: var(--md-elevation-8);
+    }
+
+    .btn:disabled {
+      color: var(--md-on-surface-disabled);
+      cursor: not-allowed;
+    }
+
+    .btn-contained:disabled {
+      background: var(--md-divider);
+      box-shadow: none;
+    }
+
+    .btn:disabled::before {
+      display: none;
+    }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: .24;
+      transform: scale(0);
+      animation: ripple .5s cubic-bezier(.4, 0, .2, 1) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes ripple {
+      to {
+        transform: scale(1);
+        opacity: 0;
+      }
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+    .skin-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .skin-row .field {
+      flex: 1 1 240px;
+      margin-top: 8px;
+    }
+
+    .skin-row .btn {
+      margin-top: 8px;
+      max-width: 100%;
+    }
+
+    .skin-row .btn span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 200px;
+    }
+
+    .field {
+      position: relative;
+    }
+
+    .field input[type="text"] {
+      display: block;
+      width: 100%;
+      height: 56px;
+      padding: 0 16px;
+      border: 1px solid rgba(0, 0, 0, .38);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--md-on-surface);
+      font-family: 'Roboto', sans-serif;
+      font-size: 16px;
+      letter-spacing: .03125em;
+      caret-color: var(--md-primary);
+      outline: none;
+      transition: border-color .15s linear, box-shadow .15s linear;
+    }
+
+    .field input::placeholder {
+      color: transparent;
+    }
+
+    .field input:hover {
+      border-color: var(--md-on-surface);
+    }
+
+    .field input:focus {
+      border-color: var(--md-primary);
+      box-shadow: inset 0 0 0 1px var(--md-primary);
+    }
+
+    .field label {
+      position: absolute;
+      left: 12px;
+      top: 16px;
+      padding: 0 4px;
+      background: var(--md-surface);
+      color: var(--md-on-surface-medium);
+      transform-origin: left top;
+      pointer-events: none;
+      transition: transform .15s cubic-bezier(.4, 0, .2, 1), color .15s linear;
+    }
+
+    .field input:focus+label,
+    .field input:not(:placeholder-shown)+label {
+      transform: translateY(-25px) scale(.75);
+    }
+
+    .field input:focus+label {
+      color: var(--md-primary);
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 16px;
+      margin-top: 8px;
+    }
+
+    .checkbox {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .checkbox input {
+      appearance: none;
+      -webkit-appearance: none;
+      flex: none;
+      position: relative;
+      width: 18px;
+      height: 18px;
+      margin: 11px;
+      border: 2px solid rgba(0, 0, 0, .54);
+      border-radius: 2px;
+      background: transparent center / 14px no-repeat;
+      cursor: pointer;
+      outline: none;
+      transition: background-color .09s linear, border-color .09s linear;
+    }
+
+    .checkbox input::after {
+      content: "";
+      position: absolute;
+      inset: -11px;
+      border-radius: 50%;
+      background: var(--md-primary);
+      opacity: 0;
+      transition: opacity .15s linear;
+    }
+
+    .checkbox:hover input::after {
+      opacity: .04;
+    }
+
+    .checkbox input:focus-visible::after {
+      opacity: .12;
+    }
+
+    .checkbox input:checked {
+      border-color: var(--md-primary);
+      background-color: var(--md-primary);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E");
+    }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      text-align: center;
+    }
+
+    .tile img {
+      display: block;
+      width: 100%;
+      max-width: 160px;
+      aspect-ratio: 1;
+      margin: 8px auto 0;
+      border: 1px solid var(--md-divider);
+      border-radius: 4px;
+      background: rgba(0, 0, 0, .04);
+      image-rendering: pixelated;
+    }
+
+    .tile img:not([src]) {
+      visibility: hidden;
+    }
+
+    .previews {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 24px;
+    }
+
+    .previews img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    #head-preview {
+      width: 160px;
+    }
+
+    #full-body-preview {
+      width: 192px;
+    }
+
+    canvas {
+      display: none;
+    }
+
+    a {
+      color: var(--md-primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .credits {
+      text-align: center;
+      padding: 8px 16px 24px;
+    }
+
+    .credits p {
+      margin: 0;
+    }
+
+    @media (max-width: 480px) {
+      .tiles {
+        gap: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="top-app-bar">
+    <h1>Generador de cabezas plush</h1>
+  </header>
+
+  <main>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="headline6">Cabeza</h2>
+        <p class="body2 secondary">Escribe un nick o sube el .png de la skin</p>
+      </div>
+      <div class="card-body">
+        <div class="skin-row">
+          <div class="field">
+            <input type="text" id="username1" placeholder=" " autocomplete="off" spellcheck="false">
+            <label for="username1">Nick</label>
+          </div>
+          <label class="btn btn-outlined" for="upload1">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z" />
+            </svg>
+            <span id="name-upload1">Subir archivo</span>
+          </label>
+          <input class="visually-hidden" type="file" id="upload1" accept="image/png">
+        </div>
+        <div class="options">
+          <label class="checkbox"><input type="checkbox" id="skin1_64x32"><span class="body2">Skin 64x32</span></label>
+          <label class="checkbox" title="Second skin layer for body and pants ignoring head"><input type="checkbox" id="skin1_jacket"><span class="body2">Mostrar 2ª capa</span></label>
+          <label class="checkbox" title="Check this box if eyes are not showing correctly"><input type="checkbox" id="fix_eyes"><span class="body2">Arreglar ojos</span></label>
+          <label class="checkbox" title="Arms on the Side"><input type="checkbox" id="side_arms"><span class="body2">Brazos a los lados</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="headline6">Transportador</h2>
+        <p class="body2 secondary">Escribe un nick o sube el .png de la skin</p>
+      </div>
+      <div class="card-body">
+        <div class="skin-row">
+          <div class="field">
+            <input type="text" id="username2" placeholder=" " autocomplete="off" spellcheck="false">
+            <label for="username2">Nick</label>
+          </div>
+          <label class="btn btn-outlined" for="upload2">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z" />
+            </svg>
+            <span id="name-upload2">Subir archivo</span>
+          </label>
+          <input class="visually-hidden" type="file" id="upload2" accept="image/png">
+        </div>
+        <div class="options">
+          <label class="checkbox"><input type="checkbox" id="skin2_64x32"><span class="body2">Skin 64x32</span></label>
+          <label class="checkbox"><input type="checkbox" id="skin2_slim"><span class="body2">Slim</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="headline6">Resultado</h2>
+      </div>
+      <div class="card-body">
+        <div class="tiles">
+          <div class="tile">
+            <p class="subtitle2">Cabeza</p><img id="img1" alt="Head skin">
+          </div>
+          <div class="tile">
+            <p class="subtitle2">Transportador</p><img id="img2" alt="Carrier skin">
+          </div>
+          <div class="tile">
+            <p class="subtitle2">Resultado</p><img id="combinedImg" alt="Result skin">
+          </div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-contained" id="downloadBtn" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2z" />
+          </svg>
+          Descargar
+        </button>
+      </div>
+    </section>
+
+    <section class="card" id="result-preview" style="display:none">
+      <div class="card-header">
+        <h2 class="headline6">Vista previa</h2>
+      </div>
+      <div class="card-body">
+        <div class="previews">
+          <img id="full-body-preview" alt="Full body preview">
+          <img id="head-preview" alt="Head preview">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="credits caption secondary">
+    <p>Basado en Mini-Skin Generator por <a href="https://leroch.net" target="_blank" rel="noopener">Christian</a>.</p>
+    <p>Buscador &amp; vista previa por <a href="https://vzge.me" target="_blank" rel="noopener">vzge.me</a> API.</p>
+  </div>
+
+  <canvas id="canvas" width="64" height="64"></canvas>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const canvas = $('canvas');
+    const ctx = canvas.getContext('2d');
+    const downloadBtn = $('downloadBtn');
+    const skins = {
+      1: null,
+      2: null
+    };
+    const URL_FLAGS = {
+      s1x32: 'skin1_64x32',
+      jacket: 'skin1_jacket',
+      s2x32: 'skin2_64x32',
+      slim: 'skin2_slim',
+      eyes: 'fix_eyes',
+      arms: 'side_arms'
+    };
+
+    function setNamesInUrl(head, carrier) {
+      const params = new URLSearchParams({
+        head,
+        carrier
+      });
+      for (const [key, id] of Object.entries(URL_FLAGS)) {
+        if ($(id).checked) params.set(key, 'true');
+      }
+      window.history.replaceState({}, '', `${window.location.pathname}?${params}`);
+    }
+
+    function loadFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      for (const [key, id] of Object.entries(URL_FLAGS)) {
+        $(id).checked = params.get(key) === 'true';
+      }
+      [
+        ['head', 'username1'],
+        ['carrier', 'username2']
+      ].forEach(([key, id]) => {
+        const name = params.get(key);
+        if (name) {
+          $(id).value = name;
+          $(id).dispatchEvent(new Event('change'));
+        }
+      });
+    }
+
+    function loadImage(fileOrUrl, callback) {
+      const img = new Image();
+      img.crossOrigin = 'Anonymous';
+      img.onload = () => callback(img);
+      if (fileOrUrl instanceof File) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(fileOrUrl);
+      } else {
+        img.src = fileOrUrl;
+      }
+    }
+
+    function getImageData(img) {
+      const c = document.createElement('canvas');
+      c.width = c.height = 64;
+      const cx = c.getContext('2d');
+      cx.drawImage(img, 0, 0, img.width, img.height);
+      return cx.getImageData(0, 0, 64, 64);
+    }
+
+    function handleInput(input, callback) {
+      if (input.files && input.files[0]) {
+        loadImage(input.files[0], callback);
+      } else if (input.value) {
+        loadImage(`https://vzge.me/processedskin/${input.value.trim()}`, callback);
+      }
+    }
+
+    function copyArea(srcData, srcX, srcY, width, height, destX, destY, destData, rotate = false) {
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const srcIndex = ((srcY + y) * 64 + (srcX + x)) * 4;
+          const dx = rotate ? width - 1 - x : x;
+          const dy = rotate ? height - 1 - y : y;
+          const destIndex = ((destY + dy) * 64 + (destX + dx)) * 4;
+          for (let i = 0; i < 4; i++) destData[destIndex + i] = srcData[srcIndex + i];
+        }
+      }
+    }
+
+    function setPixel(destData, x, y, color) {
+      const index = (y * 64 + x) * 4;
+      for (let i = 0; i < 4; i++) destData[index + i] = color[i];
+    }
+
+    function getDownloadFilename() {
+      const head = $('username1').value.trim();
+      const carrier = $('username2').value.trim();
+      const safe = `Mini${head} carried by ${carrier}`
+        .replace(/[\\\/:*?"<>|]+/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      return (safe || 'Mini carried by') + '.png';
+    }
+    downloadBtn.addEventListener('click', () => {
+      const src = $('combinedImg').src;
+      if (!src) return;
+      const a = document.createElement('a');
+      a.href = src;
+      a.download = getDownloadFilename();
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+    /* ---------- Watermark 73.nu/MS (by the original author) ---------- */
+    const BLACK = [0, 0, 0, 255];
+    const GRAY = [90, 90, 90, 255];
+    const WATERMARK = [
+      //
+    ];
+
+    function combineSkins() {
+      const on = id => $(id).checked;
+      const s1x32 = on('skin1_64x32'),
+        jacket = on('skin1_jacket'),
+        eyes = on('fix_eyes'),
+        side = on('side_arms');
+      const s2x32 = on('skin2_64x32'),
+        slim = on('skin2_slim');
+      const headName = $('username1').value;
+      const carrierName = $('username2').value;
+      if (headName !== '' && carrierName !== '') setNamesInUrl(headName, carrierName);
+      const out = ctx.createImageData(64, 64);
+      const data = out.data;
+      const H = skins[1].data;
+      const C = skins[2].data;
+      const cp = (src, rows, rotate) => rows.forEach(r => copyArea(src, r[0], r[1], r[2], r[3], r[4], r[5], data, rotate));
+      WATERMARK.forEach(([color, ...points]) => points.forEach(([x, y]) => setPixel(data, x, y, color)));
+      cp(H, [
+        [8, 0, 8, 8, 8, 0]
+      ]);
+      cp(H, [
+        [4, 16, 4, 4, 16, 0],
+        [4, 16, 4, 4, 20, 4]
+      ]);
+      cp(H, s1x32 ? [
+          [4, 16, 4, 4, 20, 0],
+          [4, 16, 4, 4, 16, 4]
+        ] :
+        [
+          [20, 48, 4, 4, 20, 0],
+          [20, 48, 4, 4, 16, 4]
+        ]);
+      cp(H, [
+        [8, 9, 8, 2, 8, 8],
+        eyes ? [8, 11, 8, 4, 8, 10] : [8, 12, 8, 4, 8, 10],
+        [20, 21, 3, 1, 8, 13],
+        [25, 21, 3, 1, 13, 13],
+        [20, 22, 8, 1, 8, 14],
+        [4, 20, 4, 1, 8, 15],
+        s1x32 ? [4, 20, 4, 1, 12, 15] : [20, 52, 4, 1, 12, 15]
+      ]);
+      cp(H, [
+        [24, 9, 8, 2, 24, 8],
+        [24, 12, 8, 4, 24, 10],
+        [32, 21, 8, 1, 24, 13],
+        [32, 22, 8, 1, 24, 14],
+        [12, 20, 4, 1, 24, 15],
+        s1x32 ? [12, 20, 4, 1, 28, 15] : [28, 52, 4, 1, 28, 15]
+      ]);
+      cp(H, [
+        [0, 9, 8, 2, 0, 8],
+        [0, 12, 8, 4, 0, 10],
+        [16, 21, 1, 2, 0, 13],
+        [16, 21, 1, 2, 1, 13],
+        [17, 21, 1, 2, 2, 13],
+        [17, 21, 1, 2, 3, 13],
+        [18, 21, 1, 2, 4, 13],
+        [18, 21, 1, 2, 5, 13],
+        [19, 21, 1, 2, 6, 13],
+        [19, 21, 1, 2, 7, 13],
+        [0, 20, 4, 1, 0, 15],
+        [12, 20, 4, 1, 4, 15]
+      ]);
+      cp(H, [
+        [16, 9, 8, 2, 16, 8],
+        [16, 12, 8, 4, 16, 10],
+        [28, 21, 1, 2, 16, 13],
+        [28, 21, 1, 2, 17, 13],
+        [29, 21, 1, 2, 18, 13],
+        [29, 21, 1, 2, 19, 13],
+        [30, 21, 1, 2, 20, 13],
+        [30, 21, 1, 2, 21, 13],
+        [31, 21, 1, 2, 22, 13],
+        [31, 21, 1, 2, 23, 13],
+        [0, 20, 4, 1, 16, 15],
+        [12, 20, 4, 1, 20, 15]
+      ]);
+      cp(H, [
+        [40, 0, 8, 8, 40, 0]
+      ]);
+      cp(H, [
+        [40, 9, 8, 2, 40, 8], eyes ? [40, 11, 8, 4, 40, 10] : [40, 12, 8, 4, 40, 10]
+      ]);
+      if (jacket) cp(H, [
+        [20, 37, 3, 1, 40, 13],
+        [25, 37, 3, 1, 45, 13],
+        [20, 38, 8, 1, 40, 14],
+        [4, 36, 4, 1, 40, 15],
+        [4, 52, 4, 1, 44, 15]
+      ]);
+      cp(H, [
+        [56, 9, 8, 2, 56, 8],
+        [56, 12, 8, 4, 56, 10]
+      ]);
+      if (jacket) cp(H, [
+        [32, 36, 8, 1, 56, 13],
+        [32, 37, 8, 1, 56, 14],
+        [12, 36, 4, 1, 56, 15],
+        [12, 52, 4, 1, 60, 15]
+      ]);
+      cp(H, [
+        [32, 9, 8, 2, 32, 8],
+        [32, 12, 8, 4, 32, 10]
+      ]);
+      if (jacket) cp(H, [
+        [16, 37, 1, 2, 32, 13],
+        [16, 37, 1, 2, 33, 13],
+        [17, 37, 1, 2, 34, 13],
+        [17, 37, 1, 2, 35, 13],
+        [18, 37, 1, 2, 36, 13],
+        [18, 37, 1, 2, 37, 13],
+        [19, 37, 1, 2, 38, 13],
+        [19, 37, 1, 2, 39, 13],
+        [0, 37, 1, 1, 32, 15],
+        [0, 37, 1, 1, 33, 15],
+        [1, 37, 1, 1, 34, 15],
+        [1, 37, 1, 1, 35, 15],
+        [2, 37, 1, 1, 36, 15],
+        [2, 37, 1, 1, 37, 15],
+        [3, 37, 1, 1, 38, 15],
+        [3, 37, 1, 1, 39, 15]
+      ]);
+      cp(H, [
+        [48, 9, 8, 2, 48, 8],
+        [48, 12, 8, 4, 48, 10]
+      ]);
+      if (jacket) cp(H, [
+        [28, 37, 1, 2, 48, 13],
+        [28, 37, 1, 2, 49, 13],
+        [29, 37, 1, 2, 50, 13],
+        [29, 37, 1, 2, 51, 13],
+        [30, 37, 1, 2, 52, 13],
+        [30, 37, 1, 2, 53, 13],
+        [31, 37, 1, 2, 54, 13],
+        [31, 37, 1, 2, 55, 13],
+        [8, 37, 1, 1, 48, 15],
+        [8, 37, 1, 1, 49, 15],
+        [9, 37, 1, 1, 50, 15],
+        [9, 37, 1, 1, 51, 15],
+        [10, 37, 1, 1, 52, 15],
+        [10, 37, 1, 1, 53, 15],
+        [11, 37, 1, 1, 54, 15],
+        [11, 37, 1, 1, 55, 15]
+      ]);
+      const lx = side ? 35 : 39;
+      const rx = side ? 51 : 47;
+      cp(H, [
+        [45, 20, 2, 1, lx, 13],
+        [45, 31, 2, 1, lx, 14]
+      ]);
+      cp(H, s1x32 ? [
+          [45, 20, 2, 1, rx, 13],
+          [45, 31, 2, 1, rx, 14]
+        ] :
+        [
+          [37, 52, 2, 1, rx, 13],
+          [37, 63, 2, 1, rx, 14]
+        ]);
+      if (jacket) {
+        cp(H, [
+          [45, 36, 2, 1, lx, 13]
+        ]);
+        cp(H, s1x32 ? [
+          [45, 36, 2, 1, rx, 13]
+        ] : [
+          [53, 52, 2, 1, rx, 13]
+        ]);
+      }
+      cp(H, [
+        [5, 31, 2, 1, 41, 15],
+        [9, 17, 2, 1, 49, 7]
+      ]);
+      cp(H, s1x32 ? [
+          [5, 31, 2, 1, 45, 15],
+          [9, 17, 2, 1, 53, 7]
+        ] :
+        [
+          [21, 63, 2, 1, 45, 15],
+          [25, 49, 2, 1, 53, 7]
+        ]);
+      cp(C, [
+        [8, 8, 8, 8, 20, 20],
+        [20, 20, 8, 1, 20, 28],
+        [20, 22, 8, 1, 20, 29],
+        [20, 24, 8, 1, 20, 30],
+        [20, 26, 8, 1, 20, 31]
+      ]);
+      cp(C, [
+        [8, 2, 8, 4, 20, 16]
+      ]);
+      cp(C, [
+        [24, 8, 8, 8, 32, 20],
+        [32, 20, 8, 1, 32, 28],
+        [32, 22, 8, 1, 32, 29],
+        [32, 24, 8, 1, 32, 30],
+        [32, 26, 8, 1, 32, 31]
+      ]);
+      cp(C, [
+        [2, 8, 1, 8, 16, 20],
+        [4, 8, 1, 8, 17, 20],
+        [6, 8, 1, 8, 18, 20],
+        [7, 8, 1, 8, 19, 20],
+        [16, 20, 4, 1, 16, 28],
+        [16, 22, 4, 1, 16, 29],
+        [16, 24, 4, 1, 16, 30],
+        [16, 26, 4, 1, 16, 31]
+      ]);
+      cp(C, [
+        [16, 8, 1, 8, 28, 20],
+        [17, 8, 1, 8, 29, 20],
+        [19, 8, 1, 8, 30, 20],
+        [21, 8, 1, 8, 31, 20],
+        [28, 20, 4, 1, 28, 28],
+        [28, 22, 4, 1, 28, 29],
+        [28, 24, 4, 1, 28, 30],
+        [28, 26, 4, 1, 28, 31]
+      ]);
+      cp(C, [
+        [40, 8, 8, 8, 20, 36]
+      ]);
+      cp(C, [
+        [40, 2, 8, 4, 20, 32]
+      ]);
+      cp(C, [
+        [56, 8, 8, 8, 32, 36]
+      ]);
+      cp(C, [
+        [34, 8, 1, 8, 16, 36],
+        [36, 8, 1, 8, 17, 36],
+        [38, 8, 1, 8, 18, 36],
+        [39, 8, 1, 8, 19, 36]
+      ]);
+      cp(C, [
+        [48, 8, 1, 8, 28, 36],
+        [49, 8, 1, 8, 29, 36],
+        [51, 8, 1, 8, 30, 36],
+        [53, 8, 1, 8, 31, 36]
+      ]);
+      if (!s2x32) {
+        cp(C, [
+          [20, 36, 8, 1, 20, 44],
+          [20, 38, 8, 1, 20, 45],
+          [20, 40, 8, 1, 20, 46],
+          [20, 42, 8, 1, 20, 47]
+        ]);
+        cp(C, [
+          [32, 36, 8, 1, 32, 44],
+          [32, 38, 8, 1, 32, 45],
+          [32, 40, 8, 1, 32, 46],
+          [32, 42, 8, 1, 32, 47]
+        ]);
+        cp(C, [
+          [16, 36, 4, 1, 16, 44],
+          [16, 38, 4, 1, 16, 45],
+          [16, 40, 4, 1, 16, 46],
+          [16, 42, 4, 1, 16, 47]
+        ]);
+        cp(C, [
+          [28, 36, 4, 1, 28, 44],
+          [28, 38, 4, 1, 28, 45],
+          [28, 40, 4, 1, 28, 46],
+          [28, 42, 4, 1, 28, 47]
+        ]);
+      }
+      cp(C, [
+        [8, 16, 4, 4, 8, 16],
+        [28, 16, 4, 4, 4, 16],
+        [20, 28, 4, 1, 4, 20],
+        [20, 30, 4, 1, 4, 21],
+        [36, 28, 4, 1, 12, 20],
+        [36, 30, 4, 1, 12, 21],
+        [30, 17, 4, 2, 8, 20],
+        [16, 28, 4, 1, 0, 20],
+        [16, 30, 4, 1, 0, 21],
+        [0, 20, 16, 1, 0, 22],
+        [0, 22, 16, 1, 0, 23],
+        [0, 24, 16, 1, 0, 24],
+        [0, 25, 16, 7, 0, 25]
+      ]);
+      if (s2x32) {
+        cp(data, [
+          [0, 16, 16, 4, 16, 48]
+        ]);
+        for (let i = 0; i < 16; i++) cp(data, [
+          [(12 + i) % 16, 20, 1, 12, 31 - i, 52]
+        ]);
+      } else {
+        cp(C, [
+          [24, 48, 4, 4, 24, 48],
+          [32, 16, 4, 4, 20, 48],
+          [24, 28, 4, 1, 20, 52],
+          [24, 30, 4, 1, 20, 53],
+          [32, 28, 4, 1, 28, 52],
+          [32, 30, 4, 1, 28, 53],
+          [30, 17, 4, 2, 24, 52],
+          [28, 28, 4, 1, 16, 52],
+          [28, 30, 4, 1, 16, 53],
+          [16, 52, 16, 1, 16, 54],
+          [16, 54, 16, 1, 16, 55],
+          [16, 56, 16, 1, 16, 56],
+          [16, 57, 16, 7, 16, 57]
+        ]);
+      }
+      if (!s2x32) {
+        cp(C, [
+          [8, 32, 4, 4, 8, 32],
+          [20, 44, 4, 1, 4, 36],
+          [20, 46, 4, 1, 4, 37],
+          [36, 44, 4, 1, 12, 36],
+          [36, 46, 4, 1, 12, 37],
+          [30, 32, 4, 2, 8, 36],
+          [16, 44, 4, 1, 0, 36],
+          [16, 46, 4, 1, 0, 37],
+          [0, 36, 16, 1, 0, 38],
+          [0, 38, 16, 1, 0, 39],
+          [0, 40, 16, 1, 0, 40],
+          [0, 41, 16, 7, 0, 41]
+        ]);
+        cp(C, [
+          [8, 48, 4, 4, 8, 48],
+          [24, 44, 4, 1, 4, 52],
+          [24, 46, 4, 1, 4, 53],
+          [32, 44, 4, 1, 12, 52],
+          [32, 46, 4, 1, 12, 53],
+          [30, 32, 4, 2, 0, 52],
+          [28, 44, 4, 1, 8, 52],
+          [28, 46, 4, 1, 8, 53],
+          [0, 52, 16, 1, 0, 54],
+          [0, 54, 16, 1, 0, 55],
+          [0, 56, 16, 1, 0, 56],
+          [0, 57, 16, 7, 0, 57]
+        ]);
+      }
+      cp(C, slim ?
+        [
+          [44, 16, 6, 4, 44, 16],
+          [40, 20, 4, 12, 40, 20],
+          [44, 20, 3, 12, 51, 20],
+          [47, 20, 4, 12, 47, 20],
+          [51, 20, 3, 12, 44, 20]
+        ] :
+        [
+          [44, 16, 8, 4, 44, 16],
+          [48, 20, 4, 12, 48, 20],
+          [52, 20, 4, 12, 44, 20],
+          [40, 20, 4, 12, 40, 20],
+          [44, 20, 4, 12, 52, 20]
+        ],
+        true);
+      if (s2x32) {
+        cp(data, [
+          [40, 16, 16, 4, 32, 48]
+        ]);
+        for (let i = 0; i < 16; i++) cp(data, [
+          [40 + (12 + i) % 16, 20, 1, 12, 47 - i, 52]
+        ]);
+      } else {
+        cp(C, slim ?
+          [
+            [36, 48, 6, 4, 36, 48],
+            [32, 52, 4, 12, 32, 52],
+            [36, 52, 3, 12, 43, 52],
+            [39, 52, 4, 12, 39, 52],
+            [43, 52, 3, 12, 36, 52]
+          ] :
+          [
+            [36, 48, 8, 4, 36, 48],
+            [32, 52, 4, 12, 32, 52],
+            [36, 52, 4, 12, 44, 52],
+            [40, 52, 4, 12, 40, 52],
+            [44, 52, 4, 12, 36, 52]
+          ],
+          true);
+        cp(C, slim ?
+          [
+            [44, 32, 6, 4, 44, 32],
+            [40, 36, 4, 12, 40, 36],
+            [44, 36, 3, 12, 51, 36],
+            [47, 36, 4, 12, 47, 36],
+            [51, 36, 3, 12, 44, 36]
+          ] :
+          [
+            [44, 32, 8, 4, 44, 32],
+            [48, 36, 4, 12, 48, 36],
+            [52, 36, 4, 12, 44, 36],
+            [40, 36, 4, 12, 40, 36],
+            [44, 36, 4, 12, 52, 36]
+          ],
+          true);
+        cp(C, slim ?
+          [
+            [52, 48, 6, 4, 52, 48],
+            [48, 52, 4, 12, 48, 52],
+            [52, 52, 3, 12, 59, 52],
+            [55, 52, 4, 12, 55, 52],
+            [59, 52, 3, 12, 52, 52]
+          ] :
+          [
+            [52, 48, 8, 4, 52, 48],
+            [48, 52, 4, 12, 48, 52],
+            [52, 52, 4, 12, 60, 52],
+            [56, 52, 4, 12, 56, 52],
+            [60, 52, 4, 12, 52, 52]
+          ],
+          true);
+      }
+      ctx.putImageData(out, 0, 0);
+      const result = canvas.toDataURL();
+      $('combinedImg').src = result;
+      downloadBtn.disabled = false;
+      const b64 = result.split(',')[1].replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      $('result-preview').style.display = 'block';
+      $('full-body-preview').src = `https://vzge.me/frontfull/384/${b64}` + (slim ? '?slim' : '');
+      $('head-preview').src = `https://vzge.me/head/256/${b64}`;
+    }
+
+    function bindSkin(n) {
+      const onImage = img => {
+        $('img' + n).src = img.src;
+        skins[n] = getImageData(img);
+        if (skins[1] && skins[2]) combineSkins();
+      };
+      $('upload' + n).addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (file) $('name-upload' + n).textContent = file.name;
+        handleInput(e.target, onImage);
+      });
+      $('username' + n).addEventListener('change', e => handleInput(e.target, onImage));
+    }
+    bindSkin(1);
+    bindSkin(2);
+    Object.values(URL_FLAGS).forEach(id =>
+      $(id).addEventListener('change', () => {
+        if (skins[1] && skins[2]) combineSkins();
+      })
+    );
+    document.addEventListener('pointerdown', e => {
+      const btn = e.target.closest('.btn');
+      if (!btn || btn.disabled) return;
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 2;
+      const dot = document.createElement('span');
+      dot.className = 'ripple';
+      dot.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - rect.left - size / 2}px;top:${e.clientY - rect.top - size / 2}px`;
+      btn.appendChild(dot);
+      dot.addEventListener('animationend', () => dot.remove());
+    });
+    loadFromUrl();
+  </script>
+
+</body>
+
+</html>
